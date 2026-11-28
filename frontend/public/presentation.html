@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Events — 10-Slide Viva Presentation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .slide { display: none; }
+    .slide.active { display: flex; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between select-none">
+
+  <!-- Header -->
+  <header class="px-8 py-4 border-b border-slate-800 flex justify-between items-center bg-slate-900/60 backdrop-blur">
+    <div class="flex items-center gap-3">
+      <span class="px-2.5 py-1 bg-indigo-600 text-white font-bold rounded-md text-xs tracking-wider">NEXUS</span>
+      <span class="font-semibold text-slate-200">Campus Event Intelligence & SaaS Platform</span>
+    </div>
+    <div class="flex items-center gap-4 text-xs font-mono text-slate-400">
+      <span id="slideIndicator" class="bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700">Slide 1 / 10</span>
+      <span>Use ⬅️ / ➡️ keys</span>
+    </div>
+  </header>
+
+  <!-- Main Slide Container -->
+  <main class="flex-1 flex items-center justify-center p-6 md:p-12">
+
+    <!-- SLIDE 1 -->
+    <div class="slide active w-full max-w-5xl flex-col gap-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-950 border border-indigo-700/50 text-indigo-400 text-xs font-semibold uppercase tracking-wider w-fit">
+        Slide 1 • Team Introduction & Architecture
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+        Nexus Events <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">— Campus Event Intelligence</span>
+      </h1>
+      <p class="text-lg text-slate-300 leading-relaxed max-w-3xl">
+        A production-grade, multi-tenant campus event platform and SaaS solution solving event fraud, fragmented ticketing, and privacy compliance across universities.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+        <div class="p-5 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="text-indigo-400 font-bold mb-1">Decoupled Architecture</div>
+          <div class="text-xs text-slate-400">Vercel (React 19 + PWA) frontend & Render (Node/Express API + MongoDB) backend.</div>
+        </div>
+        <div class="p-5 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="text-emerald-400 font-bold mb-1">Cryptographic Security</div>
+          <div class="text-xs text-slate-400">HMAC-SHA256 dynamic rotating QR tickets to eliminate screenshot sharing fraud.</div>
+        </div>
+        <div class="p-5 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="text-cyan-400 font-bold mb-1">B2B SaaS Ready</div>
+          <div class="text-xs text-slate-400">Public API Gateway, signed webhooks & DPDP/GDPR consent service for outside colleges.</div>
+        </div>
+      </div>
+      <div class="mt-2 text-xs text-slate-500 font-mono">Team of 8 Members • 1 Technical Feature Per Member</div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide w-full max-w-5xl flex-col gap-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950 border border-blue-700/50 text-blue-400 text-xs font-semibold uppercase tracking-wider w-fit">
+        Slide 2 • Speaker: Student 1
+      </div>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white">
+        Multi-Tenancy & Triple-Tier RBAC Auth
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-blue-400 text-sm mb-1">Campus Isolation by Tenant ID</h3>
+            <p class="text-xs text-slate-300">Each campus (NIT, ASAS, etc.) has strict tenant isolation. Student records, event registrations, and attendee lists never leak across colleges.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-blue-400 text-sm mb-1">Triple-Tier Role-Based Permissions</h3>
+            <p class="text-xs text-slate-300"><span class="text-white font-semibold">Student:</span> Register, tickets, consent. <span class="text-white font-semibold">Admin:</span> Event publishing & QR gate check-ins. <span class="text-white font-semibold">SuperAdmin:</span> Invite-code approvals & system audits.</p>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-blue-400 text-sm mb-1">Dual-Token JWT & HttpOnly Security</h3>
+            <p class="text-xs text-slate-300">Short-lived Access Token (15 min) in-memory + long-lived Refresh Token in an <span class="text-amber-400 font-mono">HttpOnly, Secure, SameSite</span> cookie, completely mitigating XSS token theft.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-blue-400 text-sm mb-1">Bcrypt Password Hashing</h3>
+            <p class="text-xs text-slate-300">Standard 12 salt rounds ensuring zero-knowledge credential storage against database dumps.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide w-full max-w-5xl flex-col gap-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950 border border-emerald-700/50 text-emerald-400 text-xs font-semibold uppercase tracking-wider w-fit">
+        Slide 3 • Speaker: Student 2
+      </div>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white">
+        Event Lifecycle, Capacity & Dynamic Registration
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-emerald-400 text-sm mb-1">Dynamic Question Builder</h3>
+            <p class="text-xs text-slate-300">Organizers can customize registration forms with event-specific questions (GitHub link, dietary needs, t-shirt sizes) validated client/server via Zod.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-emerald-400 text-sm mb-1">Atomic Seat Capacity & Waitlist</h3>
+            <p class="text-xs text-slate-300">Atomic database operations prevent overbooking race conditions. Auto-waitlists students when full, auto-promotes when cancellations occur.</p>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-emerald-400 text-sm mb-1">One-Click Calendar Sync (.ics)</h3>
+            <p class="text-xs text-slate-300">Automated RFC 5545 `.ics` file generation allows students to add sessions directly into Google Calendar and Apple iCal with venue coordinates.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-emerald-400 text-sm mb-1">Cloudinary Media Pipeline</h3>
+            <p class="text-xs text-slate-300">Automated image optimization, compression, and global CDN delivery for event posters and speaker avatars.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide w-full max-w-5xl flex-col gap-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950 border border-purple-700/50 text-purple-400 text-xs font-semibold uppercase tracking-wider w-fit">
+        Slide 4 • Speaker: Student 3
+      </div>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white">
+        Cryptographic HMAC Dynamic QR Pass & Check-In
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-purple-400 text-sm mb-1">The Ticket Forwarding Fraud Problem</h3>
+            <p class="text-xs text-slate-300">Static tickets and PDFs are routinely forwarded over WhatsApp or screenshotted, allowing multiple illegitimate entries with one registration.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-purple-400 text-sm mb-1">HMAC-SHA256 Expiring Tokens</h3>
+            <p class="text-xs text-slate-300">QR code regenerates automatically every <span class="text-purple-300 font-bold">5 minutes</span> with timestamped signature: <code class="text-xs text-purple-400 font-mono">NXQR2.&lt;payload&gt;.&lt;hmac&gt;</code>. Screenshots immediately expire.</p>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-purple-400 text-sm mb-1">Fast In-Browser Camera Scanner</h3>
+            <p class="text-xs text-slate-300">Built using <span class="font-mono text-purple-300">html5-qrcode</span> on the organizer dashboard. Validates cryptographic signature client-side before recording check-in.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-purple-400 text-sm mb-1">Idempotent Gate Attendance</h3>
+            <p class="text-xs text-slate-300">Atomic database check-in locks duplicate entries with precise check-in timestamps and auditor identity tracking.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide w-full max-w-5xl flex-col gap-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-950 border border-amber-700/50 text-amber-400 text-xs font-semibold uppercase tracking-wider w-fit">
+        Slide 5 • Speaker: Student 4
+      </div>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white">
+        Explainable AI Event Recommendation Engine
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-amber-400 text-sm mb-1">Content-Based Vector Filtering</h3>
+            <p class="text-xs text-slate-300">Tokenizes event tags, titles, and descriptions into weighted term vectors, matching against student interest and technical skills vectors.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-amber-400 text-sm mb-1">TF-IDF Cosine Similarity Scoring</h3>
+            <p class="text-xs text-slate-300">Calculates mathematical alignment: <span class="font-mono text-amber-300">Similarity = (A · B) / (||A|| × ||B||)</span> across Interest (40%), Department (25%), Year (15%), Popularity (20%).</p>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-amber-400 text-sm mb-1">Transparent Explainable AI (XAI)</h3>
+            <p class="text-xs text-slate-300">No black-box recommendations. Every card displays plain-language rationale: <em>"Recommended based on your Python and AI Workshop interest"</em>.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-amber-400 text-sm mb-1">Google Gemini Semantic Enrichment</h3>
+            <p class="text-xs text-slate-300">Integrates Google GenAI SDK for deep natural language understanding when resolving unstructured event blurbs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6 -->
+    <div class="slide w-full max-w-5xl flex-col gap-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-950 border border-rose-700/50 text-rose-400 text-xs font-semibold uppercase tracking-wider w-fit">
+        Slide 6 • Speaker: Student 5
+      </div>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white">
+        Privacy, Consent & Cookie Governance (DPDP / GDPR)
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-rose-400 text-sm mb-1">DPDP 2023 & GDPR Compliance</h3>
+            <p class="text-xs text-slate-300">Explicit consent required before recording any user browsing signals or interaction cookies.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-rose-400 text-sm mb-1">Non-Personalized Discovery Mode</h3>
+            <p class="text-xs text-slate-300">Students can toggle off personalization in 1-click. Feed switches to strictly chronological & popularity ranking without touching profile data.</p>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-rose-400 text-sm mb-1">Right to Portability (JSON Export)</h3>
+            <p class="text-xs text-slate-300">Dedicated endpoint <span class="font-mono text-rose-300 text-xs">/api/privacy/export</span> exports all recorded student activity signals into a readable JSON file.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-rose-400 text-sm mb-1">Right to Erasure (Wipe History)</h3>
+            <p class="text-xs text-slate-300">Permanent deletion of behavioral logs and card dismissals via <span class="font-mono text-rose-300 text-xs">/api/privacy/behavior-data</span>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7 -->
+    <div class="slide w-full max-w-5xl flex-col gap-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950 border border-cyan-700/50 text-cyan-400 text-xs font-semibold uppercase tracking-wider w-fit">
+        Slide 7 • Speaker: Student 6
+      </div>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white">
+        B2B SaaS Developer Portal & API Gateway
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-cyan-400 text-sm mb-1">Campus Events As-a-Service (SaaS)</h3>
+            <p class="text-xs text-slate-300">External colleges can consume our event database, registration logic, and QR check-in engine directly via REST API.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-cyan-400 text-sm mb-1">SHA-256 Hashed API Keys</h3>
+            <p class="text-xs text-slate-300">Keys format: <code class="text-cyan-300 font-mono">nx_live_...</code>. Only the cryptographic hash is stored in DB. Supports immediate rotation & revocation.</p>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-cyan-400 text-sm mb-1">Granular Scopes & Rate Limiting</h3>
+            <p class="text-xs text-slate-300">Enforces scope restrictions (<span class="font-mono text-xs text-cyan-300">events:read, attendance:write</span>) and token-bucket rate limits against denial-of-service.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-cyan-400 text-sm mb-1">OpenAPI 3.0 & Real-Time Audit Logs</h3>
+            <p class="text-xs text-slate-300">Auto-generated OpenAPI spec endpoint (<span class="font-mono text-xs text-cyan-300">/api/v1/openapi.json</span>) and real-time HTTP traffic audit logging.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8 -->
+    <div class="slide w-full max-w-5xl flex-col gap-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-950 border border-violet-700/50 text-violet-400 text-xs font-semibold uppercase tracking-wider w-fit">
+        Slide 8 • Speaker: Student 7
+      </div>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white">
+        HMAC Outbound Webhook Delivery Ecosystem
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-violet-400 text-sm mb-1">Event-Driven Architecture</h3>
+            <p class="text-xs text-slate-300">Dispatches real-time webhooks on lifecycle triggers: <code class="text-xs font-mono text-violet-300">event.published, registration.created, attendance.checked_in</code>.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-violet-400 text-sm mb-1">Replay Attack Prevention</h3>
+            <p class="text-xs text-slate-300">Payload delivers with <code class="text-xs font-mono text-violet-300">X-Nexus-Signature: t=&lt;ts&gt;,v1=&lt;hmac&gt;</code>. Receivers verify both signature and 5-min timestamp window.</p>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-violet-400 text-sm mb-1">SSRF (Server-Side Request Forgery) Defense</h3>
+            <p class="text-xs text-slate-300">Blocks loopback (127.0.0.1), private RFC-1918 subnets, and cloud metadata endpoints from webhook registration.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-violet-400 text-sm mb-1">Developer Test Console Simulator</h3>
+            <p class="text-xs text-slate-300">Interactive "Send Signed Test" button in portal to debug and verify external receiver endpoints with sample payloads.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 9 -->
+    <div class="slide w-full max-w-5xl flex-col gap-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-950 border border-teal-700/50 text-teal-400 text-xs font-semibold uppercase tracking-wider w-fit">
+        Slide 9 • Speaker: Student 8
+      </div>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white">
+        Progressive Web App (PWA), Web Push & Adaptive UI
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-teal-400 text-sm mb-1">Offline-First Workbox Service Worker</h3>
+            <p class="text-xs text-slate-300">Pre-caches app shell, assets, and tickets. Students can open their registered QR pass inside basement auditoriums with zero cellular signal.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-teal-400 text-sm mb-1">VAPID Web Push Alerts</h3>
+            <p class="text-xs text-slate-300">Standard VAPID browser notifications with automated Node-cron jobs sending event reminders 15 minutes before showtime.</p>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-teal-400 text-sm mb-1">Weather & Seasonal Theme Overlays</h3>
+            <p class="text-xs text-slate-300">Dynamic UI particle engines (snowfall, festive lights, monsoon) controllable in real time from the Admin Developer Portal.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+            <h3 class="font-bold text-teal-400 text-sm mb-1">PWA Install Prompt Integration</h3>
+            <p class="text-xs text-slate-300">Add-to-home-screen native install experience for mobile Android, iOS Safari, and Windows desktop.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 10 -->
+    <div class="slide w-full max-w-5xl flex-col gap-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-950 border border-indigo-700/50 text-indigo-400 text-xs font-semibold uppercase tracking-wider w-fit">
+        Slide 10 • Conclusion & Impact
+      </div>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white">
+        Production Deployment, Impact & Future Scope
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
+        <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+          <h3 class="font-bold text-indigo-400 text-sm mb-1">Production Architecture</h3>
+          <p class="text-xs text-slate-300">Frontend on <span class="text-white font-semibold">Vercel</span> (Edge CDN). Backend on <span class="text-white font-semibold">Render</span> with MongoDB Atlas. Source control on GitHub.</p>
+        </div>
+        <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+          <h3 class="font-bold text-emerald-400 text-sm mb-1">Security & Integrity</h3>
+          <p class="text-xs text-slate-300">100% screenshot fraud elimination with 5-minute dynamic HMAC QR passes & SSRF-hardened webhooks.</p>
+        </div>
+        <div class="p-4 rounded-lg bg-slate-900 border border-slate-800">
+          <h3 class="font-bold text-cyan-400 text-sm mb-1">Regulatory Ready</h3>
+          <p class="text-xs text-slate-300">Fully compliant with India's DPDP Act 2023 & GDPR standards with full user data export and deletion rights.</p>
+        </div>
+      </div>
+      <div class="p-4 rounded-lg bg-indigo-950/40 border border-indigo-800/40 mt-2">
+        <h3 class="font-bold text-indigo-300 text-sm mb-1">Future Scope & Roadmap</h3>
+        <p class="text-xs text-slate-300">Cross-platform mobile compilation via Capacitor, face-recognition gate verification backup, and Soulbound NFT blockchain certificates for event attendees.</p>
+      </div>
+      <div class="text-center text-sm font-semibold text-slate-400 mt-2">Thank You! Open for Questions.</div>
+    </div>
+
+  </main>
+
+  <!-- Navigation Footer -->
+  <footer class="px-8 py-4 border-t border-slate-800 flex justify-between items-center bg-slate-900/60 backdrop-blur">
+    <button id="prevBtn" class="px-5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium rounded-lg transition disabled:opacity-30 disabled:pointer-events-none">
+      ← Previous
+    </button>
+    <div class="text-xs text-slate-400 font-mono">
+      Nexus Events • Viva Presentation
+    </div>
+    <button id="nextBtn" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium rounded-lg transition disabled:opacity-30 disabled:pointer-events-none">
+      Next →
+    </button>
+  </footer>
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    const indicator = document.getElementById('slideIndicator');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function update() {
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === current);
+      });
+      indicator.textContent = `Slide ${current + 1} / ${total}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === total - 1;
+    }
+
+    prevBtn.addEventListener('click', () => { if (current > 0) { current--; update(); } });
+    nextBtn.addEventListener('click', () => { if (current < total - 1) { current++; update(); } });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        if (current < total - 1) { current++; update(); }
+      } else if (e.key === 'ArrowLeft') {
+        if (current > 0) { current--; update(); }
+      }
+    });
+
+    update();
+  </script>
+</body>
+</html>
